@@ -147686,3 +147686,47 @@ KeyboardInterrupt
 [0m14:49:57.247184 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x766696a44c80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x766694d32420>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76669668fa10>]}
 [0m14:49:57.251631 [debug] [MainThread]: Flushing usage events
 [0m14:49:58.565810 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:45:10.464318 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73178a996720>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73178a5ebbf0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73178b979730>]}
+
+
+============================== 15:45:10.474098 | 584fe95b-a5f9-4d8a-ab83-ea886e7bfbe1 ==============================
+[0m15:45:10.474098 [info ] [MainThread]: Running with dbt=1.9.0
+[0m15:45:10.474918 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/root/.dbt', 'debug': 'False', 'fail_fast': 'False', 'log_path': '/usr/app/logs', 'version_check': 'True', 'warn_error': 'None', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'None', 'log_format': 'default', 'invocation_command': 'dbt docs serve --host 0.0.0.0 --port 8080', 'introspect': 'True', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'target_path': 'None', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m15:45:10.761517 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '584fe95b-a5f9-4d8a-ab83-ea886e7bfbe1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73178bd9f3e0>]}
+[0m15:45:10.833788 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '584fe95b-a5f9-4d8a-ab83-ea886e7bfbe1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73178a545100>]}
+[0m15:45:17.282150 [error] [MainThread]: Encountered an error:
+
+[0m15:45:17.290763 [error] [MainThread]: Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/requires.py", line 153, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/requires.py", line 103, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/requires.py", line 235, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/requires.py", line 264, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/requires.py", line 311, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/cli/main.py", line 301, in docs_serve
+    results = task.run()
+              ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/dbt/task/docs/serve.py", line 29, in run
+    httpd.serve_forever()
+  File "/usr/local/lib/python3.12/socketserver.py", line 235, in serve_forever
+    ready = selector.select(poll_interval)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+[0m15:45:17.295945 [debug] [MainThread]: Resource report: {"command_name": "serve", "command_success": false, "command_wall_clock_time": 6.889817, "process_in_blocks": "0", "process_kernel_time": 0.436731, "process_mem_max_rss": "96844", "process_out_blocks": "5000", "process_user_time": 2.274298}
+[0m15:45:17.298785 [debug] [MainThread]: Command `dbt docs serve` failed at 15:45:17.298387 after 6.89 seconds
+[0m15:45:17.299923 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73178a7f18e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73178a653440>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x731789e3a9f0>]}
+[0m15:45:17.300890 [debug] [MainThread]: Flushing usage events
+[0m15:45:18.554242 [debug] [MainThread]: An error was encountered while trying to flush usage events
