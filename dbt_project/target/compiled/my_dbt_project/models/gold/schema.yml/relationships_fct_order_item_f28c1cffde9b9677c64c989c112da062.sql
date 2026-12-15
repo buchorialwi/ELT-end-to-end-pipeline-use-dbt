@@ -1,0 +1,25 @@
+
+    
+    
+
+with child as (
+    select seller_id as from_field
+    from "analytics"."public"."fct_order_item"
+    where seller_id is not null
+),
+
+parent as (
+    select seller_id as to_field
+    from "analytics"."public"."dim_seller"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+

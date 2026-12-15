@@ -1,0 +1,126 @@
+version: 2
+
+models: 
+  - name: stg_bersih_customer
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: unique_id
+        data_tests:
+          - not_null
+
+      - name: zip_code_prefix
+        data_tests:
+          - not_null
+
+      - name: city
+        data_tests:
+          - not_null
+
+      - name: states
+        data_tests:
+          - not_null
+          
+
+    
+  - name: stg_bersih_order
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_bersih_customer')
+              field: customer_id
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: ['delivered', 'shipped', 'canceled', 'unavailable', 'invoiced', 'processing', 'created', 'approved']
+      - name: order_purchase_timestamp
+        tests:
+          - not_null
+      - name: order_approved_at
+        test:
+          - not_null
+      - name: order_delivered_carrier_date
+        test:
+          - not_null
+      - name: order_delivered_customer_date
+        test:
+          - not_null
+      - name: order_estimated_delivery_date
+        test:
+          - not_null
+  
+  - name: stg_bersih_order_item
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_bersih_order')
+              field: order_id
+      - name: order_item_id
+        test:
+          - not_null
+          - unique
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_bersih_products_dataset')
+              field: product_id
+      - name: seller_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_bersih_seller')
+              field: seller_id
+      - name: shipping_limit_date
+        test:
+          - not_null
+      - name: price
+        test:
+          - not_null
+      - name: price
+        test:
+          - not_null
+      - name: freight_value
+        test:
+          - not_null
+
+  - name: stg_bersih_order_payments
+    description: "Cleaned payment transactions per order."
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_bersih_order')
+              field: order_id
+      - name: payment_type
+        tests:
+          - accepted_values:
+              values: ['credit_card', 'boleto', 'voucher', 'debit_card', 'not_defined']
+
+  - name: stg_bersih_products_dataset
+    description: "Cleaned product catalog."
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_bersih_seller
+    description: "Cleaned seller directory."
+    columns:
+      - name: seller_id
+        tests:
+          - unique
+          - not_null

@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: fct_order_item
+    columns:
+      - name: order_id
+        description: "Foreign key to the order dimension."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_order')
+              field: order_id
+
+      - name: order_item_id
+        tests:
+          - not_null
+
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: product_id
+
+      - name: seller_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_seller')
+              field: seller_id
+
+      - name: customer_id
+        tests:
+          - not_null
+      - name: payment_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['credit_card', 'boleto', 'voucher', 'debit_card', 'not_defined']
+
+      - name: payment_installments
+        tests:
+          - not_null
+
+      - name: total_order_payment
+        tests:
+          - not_null
+
+      - name: item_price
+        tests:
+          - not_null
+
+      - name: item_freight_value
+        tests:
+          - not_null
+
+      - name: total_item_amount
+        tests:
+          - not_null
+
+      - name: cumulative_customer_spend
+        tests:
+          - not_null

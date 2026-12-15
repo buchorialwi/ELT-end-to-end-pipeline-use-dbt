@@ -1,0 +1,1 @@
+select distinct payment_type from "analytics"."public"."olist_order_payments_dataset"

@@ -1,0 +1,23 @@
+# ./dbt_project/dbt_project.yml
+name: 'my_dbt_project'
+version: '1.0.0'
+config-version: 2
+
+
+profile: 'my_dbt_project'
+
+models:
+  my_dbt_project:
+    seeds:
+      +group: staging
+    silver:
+      +materialized: table
+      +group: intermediate
+    gold:
+      +materialized: table
+      +group: mart
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]

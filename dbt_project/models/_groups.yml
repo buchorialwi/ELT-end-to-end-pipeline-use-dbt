@@ -1,0 +1,10 @@
+version: 2
+
+groups:
+  - name: intermediate
+    owner:
+      name: "buchori alwi"
+
+  - name: mart
+    owner:
+      name: "buchori alwi"
