@@ -96,6 +96,11 @@ dbt_saya/
 ## How to Run
 
 ```
+you must add .env file in /dbt_saya
+POSTGRES_USER=your_usere
+POSTGRES_PASSWORD=your_password
+POSTGRES_DB=analytic
+
 if you using docker follow this command from the root directory (/dbt_saya):
 # 1. Start the PostgreSQL database and containers in the background
 docker compose up -d
