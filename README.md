@@ -6,7 +6,7 @@
 * **Languages:** SQL, YAML
 
 ## tampilan hubungan antara table
-![dbt Lineage Graph](images/lineage_graph.png)
+![dbt Lineage Graph](images/image.png)
 ```text
 [Raw Olist CSVs (seeds/)]
           │
